@@ -1,0 +1,1 @@
+tome_add_aggregate(tome_gameplay ALIAS tome::gameplay LAYER gameplay)

@@ -1,0 +1,1 @@
+tome_add_module(core)

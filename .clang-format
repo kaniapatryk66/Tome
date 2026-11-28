@@ -1,0 +1,84 @@
+# Tome code style (docs/architecture.md §5), tuned to reproduce the TempleOfMadness prototype's hand-written
+# style with as few changes as possible. Checked in CI with the pinned clang-format version.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: Latest
+
+# Layout
+ColumnLimit: 0                     # never re-wrap or join lines; breaks stay where you put them
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: false
+IndentPPDirectives: None
+NamespaceIndentation: All
+FixNamespaceComments: false
+LambdaBodyIndentation: OuterScope
+
+# Braces: Allman; single-statement bodies may stay brace-less
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: true           # multi-line lambda: { on its own line (short ones get their { ... } on the next line)
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false          # struct X then {}; on the next line
+  SplitEmptyNamespace: false
+InsertBraces: false
+
+# Short constructs
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLambdasOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse   # keeps `if (x) return;` where you wrote it on one line
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: false
+
+# Breaking
+BreakTemplateDeclarations: Yes
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: CurrentLine
+BreakInheritanceList: BeforeComma
+RequiresClausePosition: WithPreceding   # operator T() const requires C<T>
+RequiresExpressionIndentation: OuterScope
+
+# Spacing
+PointerAlignment: Left
+DerivePointerAlignment: false
+ReferenceAlignment: Pointer
+SpaceBeforeCpp11BracedList: true   # float zoom_ {1.f};
+SpacesInAngles: Never
+
+# Blank lines
+MaxEmptyLinesToKeep: 1
+KeepEmptyLines:
+  AtEndOfFile: false
+  AtStartOfBlock: false
+  AtStartOfFile: false
+EmptyLineBeforeAccessModifier: LogicalBlock
+InsertNewlineAtEOF: true
+
+# Includes: order and grouping are left as written
+SortIncludes: Never
+IncludeBlocks: Preserve
+
+# Comments: alignment and wrapping are left as written
+AlignTrailingComments:
+  Kind: Leave
+ReflowComments: Never
+...
